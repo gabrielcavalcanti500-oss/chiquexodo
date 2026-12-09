@@ -1,8 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { Heart, Search, ShoppingBag } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import CartBadge from "@/components/CartBadge";
-import Image from "next/image";
 
 const LINKS = [
     { href: "/", label: "Início" },
@@ -22,12 +22,8 @@ export default function Header() {
                 </div>
             </div>
 
-            <div className="border-b border-brand-100 bg-white/90 backdrop-blur">
+            <div className="border-b border-brand-200/60 bg-brand-100/85 backdrop-blur">
                 <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-                    <button className="md:hidden" aria-label="Menu">
-                        <Menu className="h-6 w-6 text-brand-600" />
-                    </button>
-
                     <Link href="/" className="font-script text-2xl text-brand-600">
                         {BRAND.logo ? (
                             <Image
@@ -48,7 +44,9 @@ export default function Header() {
                             <Link
                                 key={l.href}
                                 href={l.href}
-                                className={`rounded-full px-4 py-2 text-sm font-medium transition hover:bg-brand-100 ${i === 0 ? "bg-brand-500 text-white hover:bg-brand-600" : ""
+                                className={`rounded-full px-4 py-2 text-sm font-medium transition ${i === 0
+                                    ? "bg-brand-500 text-white hover:bg-brand-600"
+                                    : "hover:bg-white/60"
                                     }`}
                             >
                                 {l.label}
@@ -58,7 +56,7 @@ export default function Header() {
 
                     <form
                         action="/busca"
-                        className="ml-auto hidden w-72 items-center rounded-full bg-brand-50 px-4 py-2 md:flex"
+                        className="ml-auto hidden w-72 items-center rounded-full bg-white/70 px-4 py-2 md:flex"
                     >
                         <input
                             name="q"

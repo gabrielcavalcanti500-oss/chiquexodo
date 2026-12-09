@@ -11,6 +11,10 @@ export default function Footer() {
                 <div>
                     <Image src="/logo-branca.png" alt={BRAND.name} width={417} height={133} className="h-14 w-auto" />
                     <p className="mt-2 max-w-xs text-sm text-white/80">{BRAND.tagline}</p>
+                    <ul className="mt-4 space-y-1 text-sm text-white/80">
+                        <li><Link href="/sobre" className="hover:text-white">Sobre nós</Link></li>
+                        <li><Link href="/contato" className="hover:text-white">Contato</Link></li>
+                    </ul>
                 </div>
 
                 <div>
