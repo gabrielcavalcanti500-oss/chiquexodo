@@ -5,8 +5,8 @@ import { Check, Heart, ShoppingBag } from "lucide-react";
 import type { Produto } from "@/data/produtos";
 import { brl } from "@/lib/format";
 import { acoes, useLoja } from "@/lib/loja-store";
-import { ICONES_CATEGORIA } from "./categoria-icones";
 import Link from "next/link";
+import ProductImage from "./ProductImage";
 
 const COR_SELO = {
     Destaque: "bg-brand-500",
@@ -24,7 +24,6 @@ export default function ProductCard({
     const { favoritos } = useLoja();
     const [adicionado, setAdicionado] = useState(false);
     const favorito = favoritos.includes(produto.slug);
-    const Icone = ICONES_CATEGORIA[produto.categoria] ?? ShoppingBag;
 
     function adicionar() {
         acoes.adicionar(produto.slug);
@@ -34,9 +33,8 @@ export default function ProductCard({
 
     return (
         <article className={`${className} overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand-100`}>
-            <div className="relative grid aspect-[4/3] place-items-center bg-gradient-to-br from-brand-100 to-brand-50">
-                {/* Quando tiver foto: troque este ícone por <Image src={produto.imagem} ... /> */}
-                <Icone className="h-14 w-14 text-brand-500/60" />
+            <div className="relative grid aspect-square place-items-center bg-gradient-to-br from-brand-100 to-brand-50">
+                <ProductImage produto={produto} sizes="(min-width: 1024px) 25vw, 50vw" />
                 <Link
                     href={`/produto/${produto.slug}`}
                     aria-label={produto.nome}

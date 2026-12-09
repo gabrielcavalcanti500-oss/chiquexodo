@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MessageCircle, ShoppingBag } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import ProductActions from "@/components/ProductActions";
 import ProductCard from "@/components/ProductCard";
-import { ICONES_CATEGORIA } from "@/components/categoria-icones";
 import { CATEGORIAS, PRODUTOS } from "@/data/produtos";
 import { produtosDaCategoria } from "@/lib/busca";
 import { brl } from "@/lib/format";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import ProductImage from "@/components/ProductImage";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +31,6 @@ export default async function ProdutoPage({ params }: Props) {
     if (!produto) notFound();
 
     const categoria = CATEGORIAS.find((c) => c.slug === produto.categoria);
-    const Icone = ICONES_CATEGORIA[produto.categoria] ?? ShoppingBag;
     const relacionados = produtosDaCategoria(produto.categoria)
         .filter((p) => p.slug !== produto.slug)
         .slice(0, 4);
@@ -56,9 +55,13 @@ export default async function ProdutoPage({ params }: Props) {
             </nav>
 
             <div className="mt-5 grid gap-8 md:grid-cols-2">
-                <div className="grid aspect-square place-items-center rounded-3xl bg-gradient-to-br from-brand-100 to-brand-50">
-                    {/* Quando tiver foto: troque o ícone por <Image src={produto.imagem} ... /> */}
-                    <Icone className="h-24 w-24 text-brand-500/60" />
+                <div className="relative grid aspect-square place-items-center overflow-hidden rounded-3xl bg-gradient-to-br from-brand-100 to-brand-50">
+                    <ProductImage
+                        produto={produto}
+                        sizes="(min-width: 768px) 50vw, 100vw"
+                        prioridade
+                        iconeClasse="h-24 w-24"
+                    />
                 </div>
 
                 <div className="flex flex-col gap-4">

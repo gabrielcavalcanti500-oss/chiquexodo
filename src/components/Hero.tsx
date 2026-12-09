@@ -2,12 +2,27 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import Butterfly from "./Butterfly"
+import Image from "next/image";
 
 export default function Hero() {
     return (
         <section className="relative overflow-hidden bg-gradient-to-br from-brand-200 via-brand-100 to-brand-50">
             <Butterfly className="absolute -left-10 top-6 h-64 w-64 -rotate-12 text-brand-500/15" />
             <Butterfly className="absolute -bottom-6 right-0 h-80 w-80 rotate-12 text-brand-500/20" />
+
+            {BRAND.heroImagem && (
+                <div className="absolute inset-y-0 right-0 hidden w-2/5 md:block">
+                    <Image
+                        src={BRAND.heroImagem}
+                        alt=""
+                        fill
+                        priority
+                        sizes="40vw"
+                        className="object-cover object-top"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-r from-brand-100 via-brand-100/30 to-transparent" />
+                </div>
+            )}
 
             <div className="relative mx-auto max-w-6xl px-4 py-14 md:py-24">
                 <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-widest text-brand-600">

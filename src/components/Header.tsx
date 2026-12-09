@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import CartBadge from "@/components/CartBadge";
+import Image from "next/image";
 
 const LINKS = [
     { href: "/", label: "Início" },
@@ -28,7 +29,18 @@ export default function Header() {
                     </button>
 
                     <Link href="/" className="font-script text-2xl text-brand-600">
-                        chiquexodo
+                        {BRAND.logo ? (
+                            <Image
+                                src={BRAND.logo}
+                                alt={BRAND.name}
+                                width={417}
+                                height={133}
+                                priority
+                                className="h-10 w-auto md:h-11"
+                            />
+                        ) : (
+                            "chiquexodo"
+                        )}
                     </Link>
 
                     <nav className="ml-6 hidden items-center gap-2 md:flex">

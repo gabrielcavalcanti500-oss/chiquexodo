@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Clock, MapPin, MessageCircle } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 import { CATEGORIAS } from "@/data/produtos";
+import Image from "next/image";
 
 export default function Footer() {
     return (
         <footer className="mt-16 bg-brand-700 pb-28 text-white md:pb-8">
             <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
                 <div>
-                    <p className="font-script text-3xl">chiquexodo</p>
+                    <Image src="/logo-branca.png" alt={BRAND.name} width={417} height={133} className="h-14 w-auto" />
                     <p className="mt-2 max-w-xs text-sm text-white/80">{BRAND.tagline}</p>
                 </div>
 

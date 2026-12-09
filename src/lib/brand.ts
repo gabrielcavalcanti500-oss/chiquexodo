@@ -6,4 +6,6 @@ export const BRAND = {
     instagram: "https://instagram.com/chiquexodo_",
     address: "Av. dos Guarapes, 1142",
     hours: "Seg – Sáb: 10h às 19h",
+    logo: "/logo.png", // ex: "/logo.png" (arquivo em public/logo.png)
+    heroImagem: "", // ex: "/hero.jpg" (arquivo em public/hero.jpg)
 } as const;

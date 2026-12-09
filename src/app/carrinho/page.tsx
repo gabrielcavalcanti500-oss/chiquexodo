@@ -6,7 +6,7 @@ import { acoes, useLoja, useMontado } from "@/lib/loja-store";
 import { linhasDoCarrinho, totalCentavos } from "@/lib/carrinho";
 import { brl } from "@/lib/format";
 import { linkWhatsApp, montarMensagem } from "@/lib/whatsapp";
-import { ICONES_CATEGORIA } from "@/components/categoria-icones";
+import ProductImage from "@/components/ProductImage";
 
 export default function CarrinhoPage() {
     const montado = useMontado();
@@ -43,14 +43,13 @@ export default function CarrinhoPage() {
 
             <ul className="mt-5 space-y-3">
                 {linhas.map(({ produto, qtd, subtotalCentavos }) => {
-                    const Icone = ICONES_CATEGORIA[produto.categoria] ?? ShoppingBag;
                     return (
                         <li
                             key={produto.slug}
                             className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-sm ring-1 ring-brand-100"
                         >
-                            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-brand-100">
-                                <Icone className="h-7 w-7 text-brand-500/70" />
+                            <span className="relative grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-brand-100">
+                                <ProductImage produto={produto} sizes="64px" iconeClasse="h-7 w-7" />
                             </span>
 
                             <div className="min-w-0 flex-1">
